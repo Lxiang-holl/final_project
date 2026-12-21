@@ -853,7 +853,7 @@ body(
 
 h2("（四）受测代码版本与提交历史")
 body(
-    "核心代码 `student.py` 在提交 `75c55d1` 后未再改动；后续提交只增加实验、操作台与文档，因此受测版本可视为 `2962944`"
+    "核心代码 `student.py` 在提交 `75c55d1` 后未再改动；后续提交只增加实验、操作台与文档，因此受测版本为 `415bdfb`"
     "（其 `student.py` 与 `75c55d1` 相同）。全部提交均在个人仓库的 `my-switch` 分支，目标分支为教师仓库 `jwentong/final_project` 的 `main`。"
 )
 add_table(
@@ -864,7 +864,7 @@ add_table(
         ["fd69e9a", "添加 6 项自拟测试与首次失败日志", "6 项中 2 项失败，退出码 1"],
         ["75c55d1", "custom 加入 β=0.2 等待优先度与截止可行性过滤", "自拟测试 6/6 通过；公开测试 30/30"],
         ["2962944", "添加实验脚本、原始数据、五张图与网页操作台；修复操作台状态对账", "实验可复现；操作台演示改路正确"],
-        ["本报告提交", "完善 AI_LOG、ACCEPTANCE、student_tests/README 并加入 report/REPORT.docx", "报告与证据路径一致"],
+        ["415bdfb", "完善 AI_LOG、ACCEPTANCE、student_tests/README 与 report/REPORT.docx，统一实验图标题", "报告与证据路径一致；PR #19 头提交"],
     ],
     widths=[2.0, 8.4, 5.6],
     cap="表 8　主要提交与验证对应关系",
@@ -892,7 +892,8 @@ body(
     "`student_tests/`（`python -m unittest discover -s student_tests -v`）；实验脚本与数据 `results/`"
     "（`python results/run_experiments.py`）；过程记录 `docs/SPEC.md`、`docs/PLAN.md`、`docs/AI_LOG.md`、`docs/ACCEPTANCE.md`、"
     "`docs/evidence/`；本报告 `report/REPORT.docx`。个人仓库：https://github.com/Lxiang-holl/final_project（分支 `my-switch`）。"
-    "开放 PR 标题为“现代交换期末-卢学翔-2024280318”，目标为 `jwentong/final_project` 的 `main` 分支，链接见 PR 页面。"
+    "开放 PR：https://github.com/jwentong/final_project/pull/19，标题为“现代交换期末-卢学翔-2024280318”，"
+    "目标为 `jwentong/final_project` 的 `main` 分支。"
 )
 
 # ================================================================ 参考文献
