@@ -102,6 +102,8 @@ class Switch:
         best_key = None
         for rec in candidates:
             delay = rec["delay"]
+            if now + delay >= deadline:
+                continue
             cum_cap = rec["cum_cap"]
             util = rec["cum_use"] / cum_cap if cum_cap > 0 else 0.0
             inst = (rec["busy"] + 1) / max(1, rec["capacity"])
@@ -146,13 +148,14 @@ class Switch:
 
     def _custom_priority(self, task, now):
         """custom 模式下等待任务的调度次序（仅影响派发顺序，不改变快照队列）。"""
-        return (task["seq"],)
+        b = CUSTOM_QUEUE_BETA
+        return (b * task["deadline"] + (1.0 - b) * task["arrival"], task["seq"])
 
     def _dispatch_waiting(self, now, fresh_id=None):
         """按入队顺序扫描等待队列，跳过前驱未完成的任务，返回调度动作。
 
-        custom 模式下按入队序号选择可派发任务；
-        其余策略同样严格按先到先服务扫描。
+        custom 模式下按“到达时间为主、截止时间为辅”的优先度选择可派发任务，
+        快照中的 waiting 仍保持原始入队顺序；其余策略严格按先到先服务扫描。
         """
         actions = []
         remaining = []
